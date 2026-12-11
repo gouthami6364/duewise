@@ -1,0 +1,22 @@
+{
+  "id": "/",
+  "name": "Duewise — Assignment Deadline Calendar",
+  "short_name": "Duewise",
+  "description": "Turn assignment messages and documents into deadlines you can track.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f6f7f4",
+  "theme_color": "#f6f7f4",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "/icons/duewise-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/duewise-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "share_target": {
+    "action": "/share-target",
+    "method": "POST",
+    "enctype": "application/x-www-form-urlencoded",
+    "params": { "title": "title", "text": "text", "url": "url" }
+  }
+}

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f4">
+  <meta name="description" content="Turn assignment instructions into deadlines you can track and add to your calendar.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Duewise">
+  <title>Duewise — Assignment deadlines, under control</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/duewise-192.png" type="image/png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Duewise home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>duewise</span></a>
+      <div class="top-actions">
+        <button class="quiet-button" id="notifyButton" type="button"><span aria-hidden="true">◉</span> <span id="notifyLabel">Enable reminders</span></button>
+        <button class="button button-dark" id="exportAll" type="button">Export calendar <span aria-hidden="true">↗</span></button>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div><p class="eyebrow">YOUR SEMESTER, IN SIGHT</p><h1>Never lose track<br>of a deadline.</h1><p class="intro-copy">Drop in an assignment brief or paste your lecturer’s message. We’ll find the dates so you can focus on the work.</p></div>
+        <div class="intro-note"><span class="note-icon" aria-hidden="true">✳</span><span>Made for the<br>busy in-between.</span></div>
+      </section>
+
+      <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+      <div class="workspace">
+        <section class="calendar-panel panel" aria-label="Assignment calendar">
+          <div class="section-heading"><div><p class="eyebrow">YOUR PLANNER</p><h2 id="monthLabel" aria-live="polite"></h2></div><div class="month-controls"><button class="icon-button" id="prevMonth" aria-label="Previous month" type="button">←</button><button class="icon-button" id="nextMonth" aria-label="Next month" type="button">→</button></div></div>
+          <div class="weekdays" id="weekdays" aria-hidden="true"></div>
+          <div class="calendar-grid" id="calendar" role="grid" aria-label="Calendar days"></div>
+          <div class="calendar-legend"><span><i class="legend-dot dot-pending"></i>Upcoming</span><span><i class="legend-dot dot-done"></i>Completed</span><span class="legend-hint">Select a date to add a deadline</span></div>
+          <div class="selected-day" id="selectedDay" hidden></div>
+        </section>
+
+        <aside class="right-column">
+          <section class="panel capture-panel" aria-labelledby="captureHeading">
+            <div class="section-heading compact"><div><p class="eyebrow">QUICK CAPTURE</p><h2 id="captureHeading">Add an assignment</h2></div><span class="step-mark">01</span></div>
+            <details class="share-hint"><summary>Share from WhatsApp</summary><p>Install Duewise from your Android browser first. In WhatsApp, open a message, tap <strong>Share</strong>, and choose Duewise. The message will be scanned here for you to review.</p></details>
+            <div class="capture-tabs" role="tablist" aria-label="How to add an assignment"><button class="capture-tab active" id="uploadTab" role="tab" aria-selected="true" aria-controls="uploadPane" type="button">Upload a brief</button><button class="capture-tab" id="pasteTab" role="tab" aria-selected="false" aria-controls="pastePane" type="button">Paste a message</button></div>
+            <div id="uploadPane" class="capture-pane" role="tabpanel" aria-labelledby="uploadTab">
+              <label class="dropzone" id="dropzone" for="fileInput"><span class="upload-icon" aria-hidden="true">↑</span><strong>Choose a file or drop it here</strong><span>PDF or Word document (.docx) · up to 15 MB</span><input id="fileInput" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label>
+              <p class="privacy-note"><span aria-hidden="true">◇</span> Your file is read to find dates and is not saved.</p>
+            </div>
+            <div id="pastePane" class="capture-pane" role="tabpanel" aria-labelledby="pasteTab" hidden>
+              <label class="sr-only" for="messageInput">Assignment message or instructions</label><textarea id="messageInput" rows="4" placeholder="Paste the message from your lecturer…&#10;&#10;“Please submit your research report by 14 April.”"></textarea><button class="button button-dark full-width" id="scanText" type="button">Find dates <span aria-hidden="true">→</span></button>
+            </div>
+            <div class="scan-status" id="scanStatus" aria-live="polite" hidden></div>
+            <div class="candidates" id="candidates"></div>
+            <button class="button button-lime full-width" id="addSelected" type="button" hidden>Add selected deadlines <span aria-hidden="true">→</span></button>
+            <details class="manual-details" id="manualDetails"><summary>Or add one manually</summary><form id="manualForm" class="manual-form"><label>Assignment name<input id="manualTitle" maxlength="180" placeholder="e.g. Biology lab report" required></label><label>Due date<input id="manualDate" type="date" required></label><label>Remind me<select id="manualRemind"><option value="0">On the due date</option><option value="1" selected>1 day before</option><option value="2">2 days before</option><option value="7">1 week before</option></select></label><button class="button button-outline full-width" type="submit">Add to calendar <span aria-hidden="true">＋</span></button></form></details>
+          </section>
+
+          <section class="panel deadlines-panel" aria-labelledby="deadlinesHeading">
+            <div class="section-heading compact"><div><p class="eyebrow">THE ROAD AHEAD</p><h2 id="deadlinesHeading">Your deadlines</h2></div><span class="count-pill" id="deadlineCount">0</span></div>
+            <div class="filter-tabs" role="group" aria-label="Filter deadlines"><button class="filter-button active" data-filter="open" type="button">To do</button><button class="filter-button" data-filter="done" type="button">Done</button><button class="filter-button" data-filter="all" type="button">All</button></div>
+            <div class="deadline-list" id="deadlineList"></div>
+          </section>
+        </aside>
+      </div>
+      <p class="footer-note">Duewise keeps data in this local project’s data file. Browser notifications only work while the app is open; export deadlines to your calendar for dependable alerts.</p>
+    </main>
+  </div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

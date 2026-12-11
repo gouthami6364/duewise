@@ -1,0 +1,20 @@
+{
+  "name": "deadline-calendar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A student deadline tracker that extracts assignment dates from lecturer messages and documents.",
+  "main": "server.js",
+  "packageManager": "pnpm@11.25.0",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "5.1.0",
+    "mammoth": "1.11.0",
+    "multer": "2.0.2",
+    "pdf-parse": "1.1.1"
+  }
+}
